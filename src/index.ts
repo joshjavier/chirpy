@@ -1,5 +1,9 @@
 import express from "express";
-import { middlewareLogResponses, middlewareMetricsInc } from "./middleware.js";
+import {
+  errorHandler,
+  middlewareLogResponses,
+  middlewareMetricsInc,
+} from "./middleware.js";
 import { handlerReadiness } from "./handlers/readiness.js";
 import { handlerMetrics, handlerReset } from "./handlers/hits.js";
 import { handlerValidateChirp } from "./handlers/chirp.js";
@@ -16,6 +20,8 @@ app.post("/admin/reset", handlerReset);
 app.post("/api/validate_chirp", handlerValidateChirp);
 
 app.use("/app", middlewareMetricsInc, express.static("public"));
+
+app.use(errorHandler);
 
 app.listen(PORT, () => {
   console.log(`Server is running at http://localhost:${PORT}`);
