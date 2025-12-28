@@ -1,13 +1,27 @@
+import type { MigrationConfig } from "drizzle-orm/migrator";
 import { envOrThrow } from "./utils.js";
 
 process.loadEnvFile();
 
 type APIConfig = {
   fileserverHits: number;
-  dbURL: string;
 };
 
-export const config: APIConfig = {
-  fileserverHits: 0,
-  dbURL: envOrThrow("DB_URL"),
+type DBConfig = {
+  url: string;
+  migrationConfig: MigrationConfig;
+};
+
+export const migrationConfig: MigrationConfig = {
+  migrationsFolder: "drizzle",
+};
+
+export const config: { api: APIConfig; db: DBConfig } = {
+  api: {
+    fileserverHits: 0,
+  },
+  db: {
+    url: envOrThrow("DB_URL"),
+    migrationConfig: migrationConfig,
+  },
 };

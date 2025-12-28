@@ -2,7 +2,7 @@ import type { RequestHandler } from "express";
 import { config } from "../config.js";
 
 export const handlerHits: RequestHandler = (_req, res) => {
-  res.send(`Hits: ${config.fileserverHits}`);
+  res.send(`Hits: ${config.api.fileserverHits}`);
 };
 
 export const handlerMetrics: RequestHandler = (_req, res) => {
@@ -11,12 +11,12 @@ export const handlerMetrics: RequestHandler = (_req, res) => {
 <html>
   <body>
     <h1>Welcome, Chirpy Admin</h1>
-    <p>Chirpy has been visited ${config.fileserverHits} times!</p>
+    <p>Chirpy has been visited ${config.api.fileserverHits} times!</p>
   </body>
 </html>`);
 };
 
 export const handlerReset: RequestHandler = (_req, res) => {
-  config.fileserverHits = 0;
-  res.send(`Hits: ${config.fileserverHits}`);
+  config.api.fileserverHits = 0;
+  res.send(`Hits: ${config.api.fileserverHits}`);
 };
