@@ -1,4 +1,4 @@
-import express, { type RequestHandler } from "express";
+import express from "express";
 import { middlewareLogResponses, middlewareMetricsInc } from "./middleware.js";
 import { handlerReadiness } from "./handlers/readiness.js";
 import { handlerMetrics, handlerReset } from "./handlers/hits.js";

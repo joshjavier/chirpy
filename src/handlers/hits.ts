@@ -5,7 +5,7 @@ export const handlerHits: RequestHandler = (_req, res) => {
   res.send(`Hits: ${config.fileserverHits}`);
 };
 
-export const handlerMetrics: RequestHandler = (req, res) => {
+export const handlerMetrics: RequestHandler = (_req, res) => {
   res.set("Content-Type", "text/html; charset=utf-8");
   res.send(`<!doctype html>
 <html>
@@ -16,7 +16,7 @@ export const handlerMetrics: RequestHandler = (req, res) => {
 </html>`);
 };
 
-export const handlerReset: RequestHandler = (req, res) => {
+export const handlerReset: RequestHandler = (_req, res) => {
   config.fileserverHits = 0;
   res.send(`Hits: ${config.fileserverHits}`);
 };
