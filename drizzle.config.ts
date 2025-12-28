@@ -1,9 +1,9 @@
-import "dotenv/config";
 import { defineConfig } from "drizzle-kit";
 
-const url = process.env.POSTGRES_URL;
-if (!url) {
-  throw new Error("Missing `POSTGRES_URL` environment variable");
+process.loadEnvFile();
+
+if (!process.env.DB_URL) {
+  throw new Error("Missing `DB_URL` environment variable");
 }
 
 export default defineConfig({
@@ -11,6 +11,6 @@ export default defineConfig({
   out: "drizzle",
   dialect: "postgresql",
   dbCredentials: {
-    url,
+    url: process.env.DB_URL,
   },
 });
