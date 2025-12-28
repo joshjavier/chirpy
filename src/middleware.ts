@@ -27,10 +27,10 @@ export const errorHandler: ErrorRequestHandler = (err, _req, res, next) => {
   if (res.headersSent) {
     return next(err);
   }
-  console.log(err);
 
   let status = 500;
   let errorMessage = "Something went wrong on our end";
+
   if (err instanceof BadRequestError) {
     status = 400;
     errorMessage = err.message;
@@ -46,6 +46,10 @@ export const errorHandler: ErrorRequestHandler = (err, _req, res, next) => {
   if (err instanceof NotFoundError) {
     status = 404;
     errorMessage = err.message;
+  }
+
+  if (status >= 500) {
+    console.log(err);
   }
 
   res.status(status).send({ error: errorMessage });
