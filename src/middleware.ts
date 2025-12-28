@@ -1,5 +1,11 @@
 import type { ErrorRequestHandler, RequestHandler } from "express";
 import { config } from "./config.js";
+import {
+  BadRequestError,
+  ForbiddenError,
+  NotFoundError,
+  UnauthorizedError,
+} from "./types.js";
 
 export const middlewareLogResponses: RequestHandler = (req, res, next) => {
   res.on("finish", () => {
@@ -22,5 +28,25 @@ export const errorHandler: ErrorRequestHandler = (err, _req, res, next) => {
     return next(err);
   }
   console.log(err);
-  res.status(500).send({ error: "Something went wrong on our end" });
+
+  let status = 500;
+  let errorMessage = "Something went wrong on our end";
+  if (err instanceof BadRequestError) {
+    status = 400;
+    errorMessage = err.message;
+  }
+  if (err instanceof UnauthorizedError) {
+    status = 401;
+    errorMessage = err.message;
+  }
+  if (err instanceof ForbiddenError) {
+    status = 403;
+    errorMessage = err.message;
+  }
+  if (err instanceof NotFoundError) {
+    status = 404;
+    errorMessage = err.message;
+  }
+
+  res.status(status).send({ error: errorMessage });
 };
