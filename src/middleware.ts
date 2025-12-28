@@ -1,4 +1,5 @@
 import type { RequestHandler } from "express";
+import { config } from "./config.js";
 
 export const middlewareLogResponses: RequestHandler = (req, res, next) => {
   res.on("finish", () => {
@@ -8,5 +9,10 @@ export const middlewareLogResponses: RequestHandler = (req, res, next) => {
       );
     }
   });
+  next();
+};
+
+export const middlewareMetricsInc: RequestHandler = (_req, _res, next) => {
+  config.fileserverHits++;
   next();
 };
