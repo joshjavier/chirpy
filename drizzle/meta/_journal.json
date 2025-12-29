@@ -15,6 +15,13 @@
       "when": 1766982004045,
       "tag": "0001_same_starfox",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1767013763714,
+      "tag": "0002_wonderful_the_hunter",
+      "breakpoints": true
     }
   ]
 }
