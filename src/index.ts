@@ -6,7 +6,7 @@ import {
 } from "./middleware.js";
 import { handlerReadiness } from "./handlers/readiness.js";
 import { handlerMetrics, handlerReset } from "./handlers/hits.js";
-import { handlerValidateChirp } from "./handlers/chirp.js";
+import { handlerCreateChirp } from "./handlers/chirps.js";
 import postgres from "postgres";
 import { config } from "./config.js";
 import { migrate } from "drizzle-orm/postgres-js/migrator";
@@ -25,7 +25,7 @@ app.use(middlewareLogResponses);
 app.get("/api/healthz", handlerReadiness);
 app.get("/admin/metrics", handlerMetrics);
 app.post("/admin/reset", handlerReset);
-app.post("/api/validate_chirp", handlerValidateChirp);
+app.post("/api/chirps", handlerCreateChirp);
 app.post("/api/users", handlerCreateUser);
 
 app.use("/app", middlewareMetricsInc, express.static("public"));
