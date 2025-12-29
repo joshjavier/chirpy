@@ -1,6 +1,6 @@
 import type { RequestHandler } from "express";
 import { BadRequestError } from "../types.js";
-import { createChirp } from "../db/queries/chirps.js";
+import { createChirp, findChirps } from "../db/queries/chirps.js";
 
 const blacklistedWords = ["kerfuffle", "sharbert", "fornax"];
 
@@ -28,4 +28,10 @@ export const handlerCreateChirp: RequestHandler = async (req, res) => {
   }
 
   res.status(201).send(chirp);
+};
+
+export const handlerFindChirps: RequestHandler = async (req, res) => {
+  const chirps = await findChirps();
+
+  res.send(chirps);
 };
