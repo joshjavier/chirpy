@@ -5,6 +5,7 @@ process.loadEnvFile();
 
 type APIConfig = {
   fileserverHits: number;
+  platform: string;
 };
 
 type DBConfig = {
@@ -19,6 +20,7 @@ export const migrationConfig: MigrationConfig = {
 export const config: { api: APIConfig; db: DBConfig } = {
   api: {
     fileserverHits: 0,
+    platform: envOrThrow("PLATFORM"),
   },
   db: {
     url: envOrThrow("DB_URL"),
