@@ -1,6 +1,10 @@
 import type { RequestHandler } from "express";
-import { BadRequestError } from "../types.js";
-import { createChirp, findChirps } from "../db/queries/chirps.js";
+import { BadRequestError, NotFoundError } from "../types.js";
+import {
+  createChirp,
+  findChirpById,
+  findChirps,
+} from "../db/queries/chirps.js";
 
 const blacklistedWords = ["kerfuffle", "sharbert", "fornax"];
 
@@ -22,7 +26,7 @@ export const handlerCreateChirp: RequestHandler = async (req, res) => {
     )
     .join(" ");
 
-  const chirp = await createChirp({ body, userId });
+  const chirp = await createChirp({ body: cleanedBody, userId });
   if (!chirp) {
     throw new Error("Error creating chirp");
   }
@@ -30,8 +34,22 @@ export const handlerCreateChirp: RequestHandler = async (req, res) => {
   res.status(201).send(chirp);
 };
 
-export const handlerFindChirps: RequestHandler = async (req, res) => {
+export const handlerFindChirps: RequestHandler = async (_req, res) => {
   const chirps = await findChirps();
 
   res.send(chirps);
+};
+
+export const handlerFindChirp: RequestHandler = async (req, res) => {
+  const chirpID = req.params.chirpID;
+  if (!chirpID) {
+    throw new BadRequestError("Invalid or missing chirp ID");
+  }
+
+  const chirp = await findChirpById(chirpID);
+  if (!chirp) {
+    throw new NotFoundError("Chirp not found");
+  }
+
+  res.send(chirp);
 };

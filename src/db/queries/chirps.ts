@@ -1,3 +1,4 @@
+import { eq } from "drizzle-orm";
 import { db } from "../index.js";
 import { chirps, type NewChirp } from "../schema.js";
 
@@ -8,5 +9,10 @@ export async function createChirp(chirp: NewChirp) {
 
 export async function findChirps() {
   const result = await db.select().from(chirps).orderBy(chirps.createdAt);
+  return result;
+}
+
+export async function findChirpById(id: string) {
+  const [result] = await db.select().from(chirps).where(eq(chirps.id, id));
   return result;
 }
