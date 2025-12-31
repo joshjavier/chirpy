@@ -7,8 +7,12 @@ export async function createChirp(chirp: NewChirp) {
   return result;
 }
 
-export async function findChirps() {
-  const result = await db.select().from(chirps).orderBy(chirps.createdAt);
+export async function findChirps(userId?: string) {
+  const result = await db
+    .select()
+    .from(chirps)
+    .where(userId ? eq(chirps.userId, userId) : undefined)
+    .orderBy(chirps.createdAt);
   return result;
 }
 

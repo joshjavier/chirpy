@@ -38,8 +38,11 @@ export const handlerCreateChirp: RequestHandler = async (req, res) => {
   res.status(201).send(chirp);
 };
 
-export const handlerFindChirps: RequestHandler = async (_req, res) => {
-  const chirps = await findChirps();
+export const handlerFindChirps: RequestHandler = async (req, res) => {
+  const authorIdQuery = req.query.authorId;
+  const authorId =
+    typeof authorIdQuery === "string" ? authorIdQuery : undefined;
+  const chirps = await findChirps(authorId);
 
   res.send(chirps);
 };
