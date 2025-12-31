@@ -1,3 +1,4 @@
+import { randomBytes } from "node:crypto";
 import argon2 from "argon2";
 import jwt, { type JwtPayload } from "jsonwebtoken";
 import type { Request } from "express";
@@ -78,4 +79,9 @@ export function getBearerToken(req: Request): string {
   }
 
   return token;
+}
+
+export function makeRefreshToken(): string {
+  const buf = randomBytes(32);
+  return buf.toString("hex");
 }
