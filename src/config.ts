@@ -7,6 +7,7 @@ type APIConfig = {
   fileserverHits: number;
   platform: string;
   secret: string;
+  polkaKey: string;
 };
 
 type DBConfig = {
@@ -23,6 +24,7 @@ export const config: { api: APIConfig; db: DBConfig } = {
     fileserverHits: 0,
     platform: envOrThrow("PLATFORM"),
     secret: envOrThrow("JWT_SECRET"),
+    polkaKey: envOrThrow("POLKA_KEY"),
   },
   db: {
     url: envOrThrow("DB_URL"),

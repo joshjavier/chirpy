@@ -85,3 +85,22 @@ export function makeRefreshToken(): string {
   const buf = randomBytes(32);
   return buf.toString("hex");
 }
+
+export function getAPIKey(req: Request): string {
+  const header = req.get("Authorization");
+  if (!header) {
+    throw new UnauthorizedError("Invalid request");
+  }
+
+  const match = header.match(/^ApiKey +(.+)$/);
+  if (!match) {
+    throw new UnauthorizedError("Invalid request");
+  }
+
+  const apiKey = match[1];
+  if (!apiKey) {
+    throw new UnauthorizedError("Missing API key");
+  }
+
+  return apiKey;
+}
