@@ -1,7 +1,8 @@
 import type { RequestHandler } from "express";
-import { BadRequestError, NotFoundError } from "../types.js";
+import { BadRequestError, ForbiddenError, NotFoundError } from "../types.js";
 import {
   createChirp,
+  deleteChirp,
   findChirpById,
   findChirps,
 } from "../db/queries/chirps.js";
@@ -55,4 +56,26 @@ export const handlerFindChirp: RequestHandler = async (req, res) => {
   }
 
   res.send(chirp);
+};
+
+export const handlerDeleteChirp: RequestHandler = async (req, res) => {
+  const token = getBearerToken(req);
+  const userID = validateJWT(token, config.api.secret);
+
+  const chirpID = req.params.chirpID;
+  if (!chirpID) {
+    throw new BadRequestError("Chirp ID required");
+  }
+
+  const chirp = await findChirpById(chirpID);
+  if (!chirp) {
+    throw new NotFoundError("Chirp not found");
+  }
+
+  if (userID !== chirp.userId) {
+    throw new ForbiddenError("You can't delete other person's chirps");
+  }
+
+  await deleteChirp(chirp.id);
+  res.sendStatus(204);
 };
