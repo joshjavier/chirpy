@@ -1,12 +1,17 @@
 import type { RequestHandler } from "express";
 import { BadRequestError, UnauthorizedError } from "../types.js";
 import { findUserByEmail } from "../db/queries/users.js";
-import { checkPasswordHash } from "../auth.js";
+import { checkPasswordHash, makeJWT } from "../auth.js";
+import { config } from "../config.js";
 import type { UserResponse } from "../db/schema.js";
+
+type UserWithToken = UserResponse & { token: string };
 
 export const handlerLogin: RequestHandler = async (req, res) => {
   const email = req.body.email;
   const password = req.body.password;
+  const expiresInSeconds = Math.min(req.body.expiresInSeconds ?? 3600, 3600);
+
   if (!email || !password) {
     throw new BadRequestError("Invalid payload");
   }
@@ -24,12 +29,15 @@ export const handlerLogin: RequestHandler = async (req, res) => {
     throw new UnauthorizedError("Incorrect email or password");
   }
 
-  const userResponse: UserResponse = {
+  const token = makeJWT(user.id, expiresInSeconds, config.api.secret);
+
+  const userWithToken: UserWithToken = {
     id: user.id,
     email: user.email,
     createdAt: user.createdAt,
     updatedAt: user.updatedAt,
+    token,
   };
 
-  res.send(userResponse);
+  res.send(userWithToken);
 };

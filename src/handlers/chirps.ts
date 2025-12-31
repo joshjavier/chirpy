@@ -5,16 +5,19 @@ import {
   findChirpById,
   findChirps,
 } from "../db/queries/chirps.js";
+import { getBearerToken, validateJWT } from "../auth.js";
+import { config } from "../config.js";
 
 const blacklistedWords = ["kerfuffle", "sharbert", "fornax"];
 
 export const handlerCreateChirp: RequestHandler = async (req, res) => {
-  if (!req.body.body || !req.body.userId) {
+  const token = getBearerToken(req);
+  const userId = validateJWT(token, config.api.secret);
+  const body: string | undefined = req.body.body;
+  if (!body) {
     throw new BadRequestError("Invalid payload");
   }
 
-  const body: string = req.body.body;
-  const userId: string = req.body.userId;
   if (body.length > 140) {
     throw new BadRequestError("Chirp is too long. Max length is 140");
   }

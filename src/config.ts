@@ -6,6 +6,7 @@ process.loadEnvFile();
 type APIConfig = {
   fileserverHits: number;
   platform: string;
+  secret: string;
 };
 
 type DBConfig = {
@@ -21,6 +22,7 @@ export const config: { api: APIConfig; db: DBConfig } = {
   api: {
     fileserverHits: 0,
     platform: envOrThrow("PLATFORM"),
+    secret: envOrThrow("JWT_SECRET"),
   },
   db: {
     url: envOrThrow("DB_URL"),

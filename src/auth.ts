@@ -1,6 +1,7 @@
 import argon2 from "argon2";
 import jwt, { type JwtPayload } from "jsonwebtoken";
-import { UnauthorizedError } from "./types.js";
+import type { Request } from "express";
+import { BadRequestError, UnauthorizedError } from "./types.js";
 
 const TOKEN_ISSUER = "chirpy";
 
@@ -58,4 +59,23 @@ export function validateJWT(tokenString: string, secret: string): string {
   }
 
   return userID;
+}
+
+export function getBearerToken(req: Request): string {
+  const header = req.get("Authorization");
+  if (!header) {
+    throw new BadRequestError("Invalid request");
+  }
+
+  const match = header.match(/^Bearer +(.+)$/);
+  if (!match) {
+    throw new BadRequestError("Invalid request");
+  }
+
+  const token = match[1];
+  if (!token) {
+    throw new UnauthorizedError("Missing bearer token");
+  }
+
+  return token;
 }
