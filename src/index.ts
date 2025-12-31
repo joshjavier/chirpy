@@ -22,6 +22,7 @@ import {
   handlerRefreshToken,
   handlerRevokeToken,
 } from "./handlers/refreshTokens.js";
+import { handlerPolkaWebhooks } from "./handlers/polka.js";
 
 const migrationClient = postgres(config.db.url, { max: 1 });
 await migrate(drizzle(migrationClient), config.db.migrationConfig);
@@ -44,6 +45,7 @@ app.post("/api/refresh", handlerRefreshToken);
 app.post("/api/revoke", handlerRevokeToken);
 app.put("/api/users", handlerUpdateUser);
 app.delete("/api/chirps/:chirpID", handlerDeleteChirp);
+app.post("/api/polka/webhooks", handlerPolkaWebhooks);
 
 app.use("/app", middlewareMetricsInc, express.static("public"));
 

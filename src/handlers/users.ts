@@ -24,6 +24,7 @@ export const handlerCreateUser: RequestHandler = async (req, res) => {
     email: user.email,
     createdAt: user.createdAt,
     updatedAt: user.updatedAt,
+    isChirpyRed: user.isChirpyRed,
   };
 
   res.status(201).send(userResponse);
@@ -51,6 +52,7 @@ export const handlerUpdateUser: RequestHandler = async (req, res) => {
     email: updatedUser.email,
     createdAt: updatedUser.createdAt,
     updatedAt: updatedUser.updatedAt,
+    isChirpyRed: updatedUser.isChirpyRed,
   };
 
   res.send(userResponse);

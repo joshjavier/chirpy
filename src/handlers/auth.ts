@@ -51,6 +51,7 @@ export const handlerLogin: RequestHandler = async (req, res) => {
     email: user.email,
     createdAt: user.createdAt,
     updatedAt: user.updatedAt,
+    isChirpyRed: user.isChirpyRed,
     token,
     refreshToken: refreshToken.token,
   };
