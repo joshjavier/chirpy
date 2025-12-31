@@ -1,8 +1,9 @@
 import type { RequestHandler } from "express";
 import { BadRequestError } from "../types.js";
-import { createUser } from "../db/queries/users.js";
-import { hashPassword } from "../auth.js";
+import { createUser, updateUser } from "../db/queries/users.js";
+import { getBearerToken, hashPassword, validateJWT } from "../auth.js";
 import type { UserResponse } from "../db/schema.js";
+import { config } from "../config.js";
 
 export const handlerCreateUser: RequestHandler = async (req, res) => {
   const email = req.body.email;
@@ -26,4 +27,31 @@ export const handlerCreateUser: RequestHandler = async (req, res) => {
   };
 
   res.status(201).send(userResponse);
+};
+
+export const handlerUpdateUser: RequestHandler = async (req, res) => {
+  const accessToken = getBearerToken(req);
+  const userID = validateJWT(accessToken, config.api.secret);
+  const email: string | undefined = req.body.email;
+  const password: string | undefined = req.body.password;
+
+  if (!email || !password) {
+    throw new BadRequestError("Invalid request body");
+  }
+
+  const hashedPassword = await hashPassword(password);
+  const updatedUser = await updateUser(userID, { email, hashedPassword });
+
+  if (!updatedUser) {
+    throw new Error("Error updating user");
+  }
+
+  const userResponse: UserResponse = {
+    id: updatedUser.id,
+    email: updatedUser.email,
+    createdAt: updatedUser.createdAt,
+    updatedAt: updatedUser.updatedAt,
+  };
+
+  res.send(userResponse);
 };

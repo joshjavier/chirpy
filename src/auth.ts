@@ -2,7 +2,7 @@ import { randomBytes } from "node:crypto";
 import argon2 from "argon2";
 import jwt, { type JwtPayload } from "jsonwebtoken";
 import type { Request } from "express";
-import { BadRequestError, UnauthorizedError } from "./types.js";
+import { UnauthorizedError } from "./types.js";
 
 const TOKEN_ISSUER = "chirpy";
 
@@ -65,12 +65,12 @@ export function validateJWT(tokenString: string, secret: string): string {
 export function getBearerToken(req: Request): string {
   const header = req.get("Authorization");
   if (!header) {
-    throw new BadRequestError("Invalid request");
+    throw new UnauthorizedError("Invalid request");
   }
 
   const match = header.match(/^Bearer +(.+)$/);
   if (!match) {
-    throw new BadRequestError("Invalid request");
+    throw new UnauthorizedError("Invalid request");
   }
 
   const token = match[1];

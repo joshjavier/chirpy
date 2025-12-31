@@ -19,3 +19,12 @@ export async function findUserByEmail(email: string) {
 export async function deleteAllUsers() {
   await db.delete(users);
 }
+
+export async function updateUser(userId: string, updated: NewUser) {
+  const [result] = await db
+    .update(users)
+    .set({ email: updated.email, hashedPassword: updated.hashedPassword })
+    .where(eq(users.id, userId))
+    .returning();
+  return result;
+}
