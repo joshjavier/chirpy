@@ -40,9 +40,21 @@ export const handlerCreateChirp: RequestHandler = async (req, res) => {
 
 export const handlerFindChirps: RequestHandler = async (req, res) => {
   const authorIdQuery = req.query.authorId;
+  const sortQuery = req.query.sort;
+
   const authorId =
     typeof authorIdQuery === "string" ? authorIdQuery : undefined;
+  const sort =
+    typeof sortQuery === "string" &&
+    (sortQuery === "asc" || sortQuery === "desc")
+      ? sortQuery
+      : "asc";
+
   const chirps = await findChirps(authorId);
+
+  if (sort === "desc") {
+    chirps.sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
+  }
 
   res.send(chirps);
 };
